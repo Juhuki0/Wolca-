@@ -17,11 +17,11 @@
     <div class="nav-container" style="overflow-x: auto; white-space: nowrap;">
         <div class="nav-picture" aria-hidden="true"></div>
 
-        <a href="#">Home</a>
+        <a href="Index.html">Home</a>
         <a href="#">Login</a>
         <a href="#">Sign in</a>
         <a href="#">Enrol</a>
-        <a href="#">About</a>
+        <a href="About.html">About</a>
         <a href="#">Contact</a>
             
 
@@ -38,7 +38,7 @@
     <div class="carousel-item active">
       <img src="Images/787406308_1580498760213968_617088060827199715_n.jpg" class="d-block w-100" alt="...">
       <div class="carousel-caption d-none d-md-block">
-        <h1 class="welcome-text">
+        <h1 class="welcome-text typing-text">
     Welcome to the Wolca official website. 
 </h1>
         <p>Some representative placeholder content for the first slide.</p>
@@ -69,15 +69,61 @@
   </button>
 </div>
  <H1 class="home-instruction"> 
-  Use the navigatoin bar at the top to navigate through the website.
+  Academics 
  </H1>
-<footer class="footer">
-  <p>&copy; 2027 Word of Life. All rights reserved.</p>
-</footer>
+
 <script>
+  function startTypingTransition(element, speed) {
+    if (!element) return;
+
+    if (element.dataset.fullText === undefined) {
+      element.dataset.fullText = element.textContent.trim();
+    }
+
+    if (element.dataset.typingTimer) {
+      clearTimeout(Number(element.dataset.typingTimer));
+    }
+
+    var fullText = element.dataset.fullText;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      element.textContent = fullText;
+      element.classList.remove("is-typing");
+      return;
+    }
+
+    element.textContent = "";
+    element.classList.add("is-typing");
+
+    var index = 0;
+    function typeNextCharacter() {
+      if (index < fullText.length) {
+        element.textContent += fullText.charAt(index);
+        index += 1;
+        element.dataset.typingTimer = setTimeout(typeNextCharacter, speed);
+      } else {
+        element.dataset.typingTimer = "";
+        setTimeout(function () {
+          element.classList.remove("is-typing");
+        }, 500);
+      }
+    }
+
+    typeNextCharacter();
+  }
+
   // Change the carousel image every 5 seconds.
   document.addEventListener("DOMContentLoaded", function () {
     var el = document.getElementById("carouselExampleCaptions");
+    var welcomeText = el.querySelector(".typing-text");
+    startTypingTransition(welcomeText, 45);
+
+    el.addEventListener("slid.bs.carousel", function (event) {
+      var activeTypingText = event.relatedTarget.querySelector(".typing-text");
+      if (activeTypingText) {
+        startTypingTransition(activeTypingText, 45);
+      }
+    });
+
     if (window.bootstrap) {
       bootstrap.Carousel.getOrCreateInstance(el, { interval: 5000, ride: "carousel", pause: false }).cycle();
     } else {
@@ -92,7 +138,50 @@
     }
   });
 </script>
+<div class="cards-row">
+  <div class="card">
+    <img src="Images/Girls football.jpg" class="card-img-top" alt="Card image">
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+      <a href="#" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Images/Mr ndoloh laugh.jpg" class="card-img-top" alt="Card image">
+    <div class="card-body">
+      <h5 class="card-title">Admissions</h5>
+      <p class="card-text">Information about the admissions process.</p>
+      
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="Images/Maasai.jpg" class="card-img-top" alt="Card image">
+    <div class="card-body">
+      <h5 class="card-title">Events</h5>
+      <p class="card-text">Cultural events and activities.</p>
+      
+    </div>
+  </div>
+</div>
+<div>
+
+<H1>
+
+  A message from the principal
+</H1>
+
+
+
+
+</div>
+
+
+
+
+
 </body>
-    
 </html>
 

@@ -100,25 +100,29 @@
 
 /* Centered speech bubble with a typewriter effect. */
 .welcome-text {
-    padding: 100px 0 0 0;
   position: relative;
   isolation: isolate;
-  width: 38ch;
+  width: fit-content;
   max-width: calc(100vw - 24px);
+  min-height: 1.5em;
   box-sizing: border-box;
   margin: 0 auto;
   padding: 12px 20px;
-  overflow: hidden;
-  border-right: 2px solid currentColor;
+  overflow: visible;
   border-radius: 28px;
   background: #acdaee;
   box-shadow: 0 10px 24px rgba(5, 148, 184, 0.2);
   color: #1026eb;
   font-size: clamp(0.8rem, 4vw, 1.5rem);
   text-align: center;
-  white-space: nowrap;
-  animation: typing 3s steps(38, end) both, blink-caret 750ms step-end infinite,
-    bubble-pop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  white-space: normal;
+  animation: bubble-pop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.welcome-text.is-typing {
+  border-right: 2px solid currentColor;
+  animation: bubble-pop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    blink-caret 750ms step-end infinite;
 }
 
 /* Speech-bubble tail. */
@@ -133,16 +137,6 @@
   content: "";
   transform: rotate(45deg);
   z-index: -1;
-}
-
-/* Animation keyframes reveal the text, blink the cursor, and pop in the bubble. */
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 38ch;
-  }
 }
 
 @keyframes blink-caret {
@@ -181,19 +175,25 @@
     animation: none;
   }
 }
-.footer {
-  background-color: #0594b8;
-  color: #fff;
-  text-align: center;
-  padding: 10px 0;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-}
+
 .home-instruction {
   text-align: center;
   margin-top: 20px;
   font-size: 1.2rem;
   color: #333;
   text-shadow: 1px 1px 2px rgba(233, 171, 248, 0.507);
+}
+
+.cards-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.cards-row .card {
+  flex: 0 0 18rem;
 }
