@@ -197,3 +197,75 @@
 .cards-row .card {
   flex: 0 0 18rem;
 }
+
+/* About us page styling */
+
+.principal-section {
+    padding: 70px 8%;
+    background: #f5f7fa;
+}
+
+.principal-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.principal-image {
+    flex: 1;
+}
+
+.principal-image img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 450px;
+    object-fit: cover;
+    object-position: 80% center;
+    border-radius: 12px;
+}
+
+.principal-message {
+    flex: 1.5;
+}
+
+.principal-message .subtitle {
+    color: #c49a35;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.principal-message h2 {
+    font-size: 32px;
+    color: #12345a;
+    margin: 15px 0;
+}
+
+.principal-message p {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.principal-message h3 {
+    color: #12345a;
+    margin-top: 25px;
+}
+
+.principal-message span:last-child {
+    color: #777;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .principal-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .principal-image img {
+        height: 350px;
+    }
+}
