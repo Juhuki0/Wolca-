@@ -3,27 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Portal Login | Wolca</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-       <!-- Main navigation; links can scroll horizontally on narrow screens. -->
-    <div class="nav-container" style="overflow-x: auto; white-space: nowrap;">
-        <div class="nav-picture" aria-hidden="true"></div>
+<body class="contact-page portal-page">
+    <!-- Main navigation: brand on the left, tabs centered on the page. -->
+    <nav class="nav-container" aria-label="Main navigation">
+        <a class="nav-brand" href="Index.html">Wolca</a>
+        <div class="nav-tabs-center">
+            <a href="Index.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Portal.html" aria-current="page">Portal</a>
+        </div>
+    </nav>
 
-        <a href="Index.html">Home</a>
-        <a href="About.html">About</a>
-        <a href="Contact.html">Contact</a>
-        <a href="Portal.html">Portal</a>
-            
+    <main class="contact-page-main">
+        <section class="contact-card" aria-labelledby="portal-title">
+            <div class="contact-intro">
+                <p class="contact-eyebrow">Wolca Portal</p>
+                <h1 id="portal-title">Welcome back.</h1>
+                <p class="contact-description">Log in with your school email address and password.</p>
+            </div>
 
-</div>
-<div>
-    <Label> Email</Label>
-    <input type="Email" >
-</div>
-            
+            <form class="contact-form" id="portal-login" method="post">
+                <div class="contact-field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="username" required>
+                </div>
 
+                <div class="contact-field">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" aria-controls="password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
 
+                <p class="portal-status" id="portal-status" role="status"></p>
+
+                <button type="submit">Log in <span aria-hidden="true">&rarr;</span></button>
+
+                <p class="portal-help">Forgot your password? <a href="Contact.html">Contact the school</a></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        var form = document.getElementById("portal-login");
+        var password = document.getElementById("password");
+        var toggle = form.querySelector(".password-toggle");
+        var statusMessage = document.getElementById("portal-status");
+
+        toggle.addEventListener("click", function () {
+            var show = password.type === "password";
+            password.type = show ? "text" : "password";
+            toggle.textContent = show ? "Hide" : "Show";
+            toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        });
+
+        // TODO: no login server exists yet. Replace this handler with a real
+        // request (over HTTPS) once there is one; never check passwords here.
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            statusMessage.textContent = "Portal login is not available yet. Please contact the school for help.";
+        });
+    </script>
 </body>
 </html>
