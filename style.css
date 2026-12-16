@@ -806,3 +806,7 @@ body {
   color: #047d9c;
   font-weight: 700;
 }
+.Sports {
+  Text-align: center;
+  Animation: bounce 2s infinite;
+}
