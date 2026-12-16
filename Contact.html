@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <!-- Main navigation; links can scroll horizontally on narrow screens. -->
+    <div class="nav-container" style="overflow-x: auto; white-space: nowrap;">
+        <div class="nav-picture" aria-hidden="true"></div>
+
+        <a href="Index.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Portal.html">Portal</a>
+            
+
+</div>
+
+
+
+
+
+<body class="contact-page">
+    <main class="contact-page-main">
+        <section class="contact-card" aria-labelledby="contact-title">
+            <div class="contact-intro">
+                <p class="contact-eyebrow">Contact Wolca</p>
+                <h1 id="contact-title">Let’s start a conversation.</h1>
+                <p class="contact-description">Have a question about our school? Send us a message and our team will be glad to help.</p>
+                <div class="contact-note">
+                    <span class="contact-note-mark" aria-hidden="true"></span>
+                    <p>We’re here to help students, families and our wider community.</p>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <div class="contact-field">
+                    <label for="name">Your name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. Alex Johnson" autocomplete="name" required>
+                </div>
+
+                <div class="contact-field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="contact-field">
+                    <label for="message">How can we help?</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit">Send Message <span aria-hidden="true">&rarr;</span></button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
