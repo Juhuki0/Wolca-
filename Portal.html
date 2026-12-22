@@ -78,7 +78,20 @@
             statusMessage.textContent = messages[key];
         }
 
-        form.addEventListener("submit", function () {
+        // Login needs PHP, so the page must be served by XAMPP's Apache
+        // (http://localhost/...). Opened as a file or through a static server
+        // such as VS Code Live Server, the browser would just show login.php's code.
+        var noPhp = window.location.protocol === "file:" ||
+            window.location.port === "5500" || window.location.port === "5501";
+
+        form.addEventListener("submit", function (event) {
+            if (noPhp) {
+                event.preventDefault();
+                statusMessage.textContent = "Login only works when the site is opened through XAMPP. " +
+                    "Start Apache and MySQL in the XAMPP Control Panel, then open " +
+                    "http://localhost/<project folder>/Portal.html in the browser.";
+                return;
+            }
             form.querySelector("button[type=submit]").disabled = true;
         });
     </script>
