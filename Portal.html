@@ -26,7 +26,7 @@
                 <p class="contact-description">Log in with your school email address and password.</p>
             </div>
 
-            <form class="contact-form" id="portal-login" method="post">
+            <form class="contact-form" id="portal-login" method="post" action="portal/login.php">
                 <div class="contact-field">
                     <label for="email">Email address</label>
                     <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="username" required>
@@ -62,11 +62,24 @@
             toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
         });
 
-        // TODO: no login server exists yet. Replace this handler with a real
-        // request (over HTTPS) once there is one; never check passwords here.
-        form.addEventListener("submit", function (event) {
-            event.preventDefault();
-            statusMessage.textContent = "Portal login is not available yet. Please contact the school for help.";
+        // The form posts to portal/login.php, which checks the password and
+        // sends the user to their role's page. On failure it comes back here
+        // with ?error=..., and this shows the matching message.
+        var messages = {
+            invalid: "That email and password do not match an account. Please try again.",
+            inactive: "This account has been switched off. Please contact the school.",
+            norole: "Your account has no portal role yet. Please contact the school.",
+            logged_out: "You have been logged out.",
+            setup: "The principal account is ready. Log in with it below."
+        };
+        var params = new URLSearchParams(window.location.search);
+        var key = params.get("error") || (params.has("logged_out") && "logged_out") || (params.has("setup") && "setup");
+        if (key && messages[key]) {
+            statusMessage.textContent = messages[key];
+        }
+
+        form.addEventListener("submit", function () {
+            form.querySelector("button[type=submit]").disabled = true;
         });
     </script>
 </body>
